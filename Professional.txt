@@ -1,0 +1,12 @@
+create table settings (
+  id bigserial primary key,
+  user_id uuid references auth.users default auth.uid() not null,
+  professionals text[], -- Lista de nomes
+  general_schedule jsonb, -- Horários gerais
+  professional_schedules jsonb, -- Horários por profissional
+  theme jsonb, -- Tema da customização
+  unique(user_id) -- Garante que cada usuário tenha apenas uma linha de configuração
+);
+-- Configura RLS
+alter table settings enable row level security;
+create policy "Users can manage their own settings." on settings for all using (auth.uid() = user_id);

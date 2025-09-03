@@ -1,0 +1,11 @@
+create table financial_entries (
+  id bigserial primary key,
+  entry_date date not null,
+  description text not null,
+  value numeric(10, 2) not null,
+  type text, -- Ex: 'Fixa', 'Pontual'
+  user_id uuid references auth.users default auth.uid() not null
+);
+-- Configura RLS
+alter table financial_entries enable row level security;
+create policy "Users can manage their own financial entries." on financial_entries for all using (auth.uid() = user_id);

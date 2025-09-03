@@ -1,0 +1,17 @@
+-- Habilita RLS e cria políticas para a tabela 'profiles'
+alter table profiles enable row level security;
+create policy "Public profiles are viewable by everyone." on profiles for select using (true);
+create policy "Users can insert their own profile." on profiles for insert with check (auth.uid() = id);
+create policy "Users can update own profile." on profiles for update using (auth.uid() = id);
+
+-- Habilita RLS e cria políticas para a tabela 'appointments'
+alter table appointments enable row level security;
+create policy "Users can manage their own appointments." on appointments for all using (auth.uid() = user_id);
+
+-- Habilita RLS e cria políticas para a tabela 'financial_entries'
+alter table financial_entries enable row level security;
+create policy "Users can manage their own financial entries." on financial_entries for all using (auth.uid() = user_id);
+
+-- Habilita RLS e cria políticas para a tabela 'settings'
+alter table settings enable row level security;
+create policy "Users can manage their own settings." on settings for all using (auth.uid() = user_id);
